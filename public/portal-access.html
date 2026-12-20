@@ -577,30 +577,20 @@
       </section>
 
       <main>
-        <section class="portal-hero">
-          <div class="container-shell portal-hero-grid">
-            <div>
-              <div class="mono-label">Staff Enablement Platform</div>
-              <h1>Master IT, Cybersecurity, Office365, and <span class="text-gradient">Internal Tools.</span></h1>
-              <p class="portal-subcopy">Hands-on drills, role-based practice, and targeted coaching that build reflexes instead of slide-deck memory.</p>
-
-              <div class="portal-actions-row">
-                <button class="secondary-btn" type="button">Start Learning</button>
-                <button class="outline-btn" type="button">My Next Best Module</button>
-              </div>
-            </div>
-
-            <div class="progress-card">
+        <section class="portal-hero portal-dash">
+          <div class="container-shell portal-dash-grid">
+            <div class="progress-card portal-dash-progress">
+              <div class="mono-label">Learner dashboard</div>
+              <h1>Welcome back</h1>
+              <p class="portal-subcopy">Pick up where you left off. Watch 90% of a lesson to unlock its quiz.</p>
               <div class="progress-header">
-                <span class="mono-label">Learning Progress</span>
+                <span class="mono-label">Learning progress</span>
                 <span id="progressPercentLabel" class="mono-label">0% COMPLETED</span>
               </div>
               <div class="progress-track" aria-label="Learning progress">
                 <div id="progressFillBar" class="progress-fill"></div>
               </div>
               <span id="progressStateLabel" class="mono-label state-label">0% Completed</span>
-              <button id="downloadMyRecord" class="outline-btn" type="button">Download my training record (PDF)</button>
-
               <div class="progress-stats">
                 <div class="progress-stat">
                   <strong id="completedTrainingsCount">0</strong>
@@ -612,8 +602,19 @@
                 </div>
                 <div class="progress-stat">
                   <strong id="avgDifficultyLabel">Beginner</strong>
-                  <span>Avg Difficulty</span>
+                  <span>Avg difficulty</span>
                 </div>
+              </div>
+              <button id="downloadMyRecord" class="outline-btn" type="button">Download my training record (PDF)</button>
+            </div>
+
+            <div class="portal-threat">
+              <div class="portal-threat-head">
+                <span class="mono-label"><span class="portal-threat-dot" aria-hidden="true"></span>Live threat map</span>
+                <a href="https://cybermap.kaspersky.com/" target="_blank" rel="noopener noreferrer">Data: Kaspersky</a>
+              </div>
+              <div class="portal-threat-frame" id="portalThreatFrame">
+                <button class="outline-btn" type="button" id="portalThreatLoad">Load the live map</button>
               </div>
             </div>
           </div>
@@ -682,26 +683,7 @@
 
         <section class="catalog-panel">
           <div class="container-shell">
-            <div class="catalog-tools">
-              <div class="search-shell glass-panel">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21L16.65 16.65M18 10.5C18 14.6421 14.6421 18 10.5 18C6.35786 18 3 14.6421 3 10.5C3 6.35786 6.35786 3 10.5 3C14.6421 3 18 6.35786 18 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                <input type="search" placeholder="Try phishing, Excel, endpoint management�" aria-label="Search trainings" />
-              </div>
-            </div>
-
-            <div class="filter-row" aria-label="Training filters">
-              <button class="filter-chip active" type="button">All</button>
-              <button class="filter-chip" type="button">IT</button>
-              <button class="filter-chip" type="button">Cybersecurity</button>
-              <button class="filter-chip" type="button">Office365</button>
-              <button class="filter-chip" type="button">Company Tools</button>
-            </div>
-
             <div class="firebase-live-panel" id="firebase-courses">
-              <div class="catalog-head">
-                <h3>Live Courses from GrapheneX</h3>
-                <a href="#">Synced catalog</a>
-              </div>
               <div id="coursesContainer" class="firebase-course-grid" aria-live="polite"></div>
             </div>
           </div>
@@ -1152,6 +1134,7 @@
       document.addEventListener('games-ready', refreshHub);
       document.addEventListener('access-ready', refreshHub);
     </script>
+    <script type="module" src="/js/threat-map.js"></script>
     <script type="module" src="/js/courses.js"></script>
     <script type="module" src="/js/records.js"></script>
     <script type="module" src="/js/minigames-extra.js"></script>

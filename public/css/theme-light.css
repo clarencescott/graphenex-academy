@@ -158,10 +158,13 @@ textarea {
 .firebase-course-grid.course-rows {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-auto-rows: auto !important;
+  align-items: stretch;
   gap: 1rem;
 }
 .course-row-title {
   grid-column: 1 / -1;
+  align-self: end;
   margin: 1.5rem 0 0;
   font-size: 1.3rem;
   font-weight: 500;
@@ -203,3 +206,36 @@ textarea {
 
 /* ---------- Quiz dialog ---------- */
 .course-quiz-modal { border: 1px solid var(--gx-line) !important; background: #fff; color: var(--gx-ink); }
+
+/* ---------- Learner dashboard strip (portal) ---------- */
+.portal-dash { padding: 1.25rem 0 0.5rem !important; }
+.portal-dash-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1rem; align-items: stretch; }
+.portal-dash-progress { display: flex; flex-direction: column; padding: 1.25rem 1.4rem !important; }
+.portal-dash h1 { margin: 0.25rem 0 0.25rem !important; font-size: clamp(1.6rem, 2.4vw, 2.1rem) !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; font-weight: 500; color: var(--gx-ink); }
+.portal-dash .portal-subcopy { margin: 0 0 1rem; font-size: 0.92rem; color: var(--gx-slate); }
+.portal-dash .progress-header { margin-bottom: 0.5rem; }
+.portal-dash .state-label { margin-top: 0.4rem; }
+.portal-dash .progress-stats { margin: 0.9rem 0 1rem; }
+.portal-dash .progress-stat { background: var(--gx-tint); border: 1px solid #cfe7f3; padding: 0.6rem 0.75rem; }
+.portal-dash #downloadMyRecord { align-self: flex-start; margin-top: auto; }
+
+.portal-threat { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--gx-line); }
+.portal-threat-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--gx-line); font-size: 0.78rem; }
+.portal-threat-head a { color: #64748b; }
+.portal-threat-head .mono-label { display: inline-flex; align-items: center; gap: 0.5rem; }
+.portal-threat-dot { width: 8px; height: 8px; background: #c2410c; animation: gx-pulse 1.4s ease-in-out infinite; }
+@keyframes gx-pulse { 50% { opacity: 0.25; } }
+.portal-threat-frame { position: relative; flex: 1; min-height: 300px; display: grid; place-items: center; overflow: hidden; }
+.portal-threat-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Tighter tabs and catalog spacing so lessons start right under the dashboard. */
+.portal-tabs { padding-top: 1rem !important; padding-bottom: 0.25rem !important; }
+.portal-tab { font-weight: 600; }
+.portal-tab.active { background: var(--gx-blue) !important; border-color: var(--gx-blue) !important; color: #fff !important; }
+.catalog-panel { padding-top: 0.5rem !important; padding-bottom: 3rem; }
+.firebase-live-panel { padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+
+@media (max-width: 900px) {
+  .portal-dash-grid { grid-template-columns: 1fr; }
+  .portal-threat-frame { min-height: 260px; }
+}
