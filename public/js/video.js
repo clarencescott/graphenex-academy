@@ -3,6 +3,7 @@
    The quiz unlocks once 90% of the video has been watched. Progress is saved per learner. */
 import { collection, doc, getDocs, query, setDoc, where } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 import { db } from "./firebase.js";
+import { getHostedVideo } from "./video-library.js";
 
 export const UNLOCK_PERCENT = 90;
 const POLL_MS = 500;
@@ -208,6 +209,12 @@ export async function openCourseVideo(course, videoId) {
   showProgress();
   dialog.showModal();
 
+  const hosted = getHostedVideo(course);
+  if (hosted) {
+    playHostedVideo({ course, hosted, dialog, frame, errorBox, closeButton, showProgress });
+    return;
+  }
+
   let YT;
   try {
     YT = await loadYouTubeApi();
@@ -296,4 +303,100 @@ export async function openCourseVideo(course, videoId) {
   };
   dialog.addEventListener("close", close);
   closeButton.onclick = () => dialog.close();
+}
+
+/* Plays a video file hosted on this site. Watch time is counted the same way as for YouTube:
+   only seconds that actually played count, so skipping ahead earns nothing. */
+function playHostedVideo({ course, hosted, dialog, frame, errorBox, closeButton, showProgress }) {
+  const video = document.createElement("video");
+  video.className = "course-video-native";
+  video.src = hosted.src;
+  if (hosted.poster) video.poster = hosted.poster;
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = "metadata";
+  video.setAttribute("controlsList", "nodownload noplaybackrate");
+  video.disablePictureInPicture = true;
+  frame.replaceChildren(video);
+
+  let lastTime = null;
+  let lastSave = Date.now();
+  let dirty = false;
+
+  const flush = () => {
+    if (dirty) {
+      dirty = false;
+      lastSave = Date.now();
+      saveRemote(course.id);
+    }
+  };
+
+  const ensureEntry = () => {
+    const duration = video.duration;
+    if (!duration || !Number.isFinite(duration)) return false;
+    const entry = progress.get(course.id);
+    if (!entry || entry.bits.length < Math.ceil(duration)) {
+      merge(course.id, entry?.bits || emptyBits(duration), duration);
+    }
+    return true;
+  };
+
+  video.addEventListener("loadedmetadata", () => {
+    ensureEntry();
+    showProgress();
+  });
+
+  video.addEventListener("timeupdate", () => {
+    if (video.paused || video.seeking || !ensureEntry()) {
+      lastTime = null;
+      return;
+    }
+    const time = video.currentTime;
+    // timeupdate fires about every quarter second; a bigger jump is a seek and earns no credit.
+    const maxStep = 1.5 * (video.playbackRate || 1);
+    if (lastTime !== null && time >= lastTime && time - lastTime <= maxStep) {
+      const bits = progress.get(course.id).bits;
+      for (let second = Math.floor(lastTime); second <= Math.floor(time); second += 1) {
+        if (second < bits.length && !bits[second]) {
+          bits[second] = 1;
+          dirty = true;
+        }
+      }
+      if (dirty) showProgress();
+    }
+    lastTime = time;
+    if (dirty && Date.now() - lastSave >= SAVE_EVERY_MS) flush();
+  });
+
+  video.addEventListener("seeking", () => { lastTime = null; });
+  video.addEventListener("pause", () => { lastTime = null; flush(); });
+  video.addEventListener("ended", () => {
+    // Credit the last partial second, then save.
+    const bits = progress.get(course.id)?.bits;
+    if (bits && lastTime !== null && video.duration - lastTime <= 1.5) {
+      for (let second = Math.floor(lastTime); second < bits.length; second += 1) bits[second] = 1;
+      dirty = true;
+      showProgress();
+    }
+    lastTime = null;
+    flush();
+  });
+  video.addEventListener("error", () => {
+    errorBox.textContent = "This video can't be played right now. Try again later or contact support.";
+    errorBox.hidden = false;
+  });
+
+  const close = () => {
+    video.pause();
+    flush();
+    video.removeAttribute("src");
+    video.load();
+    dialog.removeEventListener("close", close);
+    announce(course.id);
+  };
+  dialog.addEventListener("close", close);
+  closeButton.onclick = () => dialog.close();
+  video.play().catch(() => {
+    // Autoplay can be blocked; the learner presses play.
+  });
 }

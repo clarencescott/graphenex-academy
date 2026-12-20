@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
-    <title>GrapheneX | Carbon-grade, by design.</title>
-    <meta name="description" content="GrapheneX cybersecurity awareness training platform." />
+    <title>GrapheneX Academy | Cybersecurity training your team will finish</title>
+    <meta name="description" content="Short, story-driven cybersecurity awareness lessons hosted by Glytchie, with quizzes, drills and completion records. A BioGlytch Studios program." />
     <link rel="icon" type="image/png" href="/assets/images/graphene-logo.png" />
     <link rel="apple-touch-icon" href="/assets/images/graphene-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,582 +13,267 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/access.css" />
+    <link rel="stylesheet" href="/css/video.css" />
+    <link rel="stylesheet" href="/css/theme-light.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
     <script src="/js/tenant.js"></script>
-    <style>
-      .hidden-panel {
-        display: none !important;
-      }
-
-      .auth-modal {
-        position: fixed;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        z-index: 50;
-      }
-
-      .modal-backdrop {
-        position: absolute;
-        inset: 0;
-        background: rgba(8, 4, 18, 0.55);
-        backdrop-filter: blur(8px);
-      }
-
-      .auth-modal .modal-panel {
-        position: relative;
-        width: min(620px, calc(100% - 2rem));
-        max-height: min(95vh, 920px);
-        overflow-y: auto;
-        background: rgba(250, 248, 255, 0.97);
-        border: 1px solid rgba(15, 10, 30, 0.08);
-        border-radius: 30px;
-        padding: 2rem;
-        box-shadow: 0 30px 68px rgba(15, 10, 30, 0.2);
-        z-index: 2;
-      }
-
-      .modal-close {
-        position: absolute;
-        top: 1rem;
-        right: 1rem;
-        width: 2.5rem;
-        height: 2.5rem;
-        border: none;
-        border-radius: 999px;
-        background: rgba(15, 10, 30, 0.08);
-        font-size: 1.4rem;
-        cursor: pointer;
-      }
-
-      .auth-panel .auth-subcopy,
-      .auth-panel .auth-form label,
-      .auth-panel .auth-options {
-        color: #4a4458;
-      }
-
-      #authTitle {
-        color: #0f0a1e;
-      }
-
-      .auth-tabs {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.75rem;
-        margin: 1.25rem 0 1rem;
-      }
-
-      .auth-tab {
-        border-radius: 14px;
-        border: 1px solid rgba(34, 211, 238, 0.26);
-        background: rgba(34, 211, 238, 0.08);
-        color: #0d2f45;
-        padding: 0.75rem 1rem;
-        font-weight: 700;
-        cursor: pointer;
-      }
-
-      .auth-tab.active {
-        background: rgba(34, 211, 238, 0.22);
-        border-color: rgba(34, 211, 238, 0.44);
-      }
-
-      .auth-form {
-        display: grid;
-        gap: 0.8rem;
-      }
-
-      .auth-form input[type="email"],
-      .auth-form input[type="password"],
-      .auth-form input[type="text"] {
-        width: 100%;
-        border: 1px solid rgba(15, 10, 30, 0.1);
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.95);
-        color: #0f0a1e;
-        font-size: 1rem;
-        padding: 0.9rem 1rem;
-      }
-
-      .auth-options {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-        font-size: 0.9rem;
-      }
-
-      .remember-option {
-        display: inline-flex;
-        gap: 0.4rem;
-        align-items: center;
-      }
-
-      .auth-message {
-        min-height: 1.25rem;
-        margin-top: 0.6rem;
-        color: #4a4458;
-      }
-
-      .auth-message.success {
-        color: #0ea5c9;
-      }
-
-      .auth-submit {
-        border: none;
-        border-radius: 999px;
-        padding: 0.9rem 1.2rem;
-        font-weight: 700;
-        cursor: pointer;
-      }
-
-      .auth-submit-primary {
-        background: linear-gradient(135deg, #22d3ee, #0ea5c9);
-        color: #fff;
-      }
-
-      .auth-submit-secondary {
-        background: rgba(34, 211, 238, 0.12);
-        color: #0f3148;
-      }
-    </style>
   </head>
-  <body class="theme-graphene">
-    <div class="site-shell">
-      <header class="glass-bar">
-        <div class="container-shell topbar-inner">
-          <div class="topbar-left">
-            <div class="brandmark-shell" aria-label="GrapheneX logo">
-              <img src="/assets/images/graphene-logo.png" alt="GrapheneX logo" />
-            </div>
-            <div class="brand-word" aria-label="GrapheneX brand">
-              <span>Graphene</span><span class="accent-x">X</span>
-            </div>
-            <div class="mono-label hidden-mobile topbar-badge">Security Awareness Training</div>
-          </div>
+  <body class="theme-graphene-light landing">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-          <nav class="nav-links hidden-mobile" aria-label="Main navigation">
-            <a href="#approach">01 // Approach</a>
-            <a href="#intelligence">02 // Intelligence</a>
-            <a href="#protocol">03 // Protocol</a>
-          </nav>
-
-          <div class="topbar-actions">
-            <button class="outline-btn demo-cta" type="button" data-auth-mode="signup">Free 7-Day Demo</button>
-            <button id="openAuthBtn" class="primary-btn" type="button" data-auth-mode="login">Start Training</button>
-          </div>
+    <header class="glass-bar lp-header">
+      <div class="lp-wrap lp-header-inner">
+        <a class="lp-brand" href="/" aria-label="GrapheneX Academy home">
+          <span class="brandmark-shell"><img src="/assets/images/graphene-logo.png" alt="" /></span>
+          <span class="brand-word">GRAPHENEX</span>
+          <span class="topbar-badge" hidden>Security Awareness Training</span>
+        </a>
+        <nav class="lp-nav" aria-label="Main navigation">
+          <a href="#lessons">Lessons</a>
+          <a href="#how">Drills</a>
+          <a href="#threats">Threat map</a>
+          <a href="#plans">Plans</a>
+          <a href="mailto:software@bioglytchstudios.tech">Support</a>
+        </nav>
+        <div class="lp-header-actions">
+          <button id="openAuthBtn" class="lp-link-btn" type="button" data-auth-mode="login">Sign in</button>
+          <button class="primary-btn" type="button" data-auth-mode="signup">Start free 7-day demo</button>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <main>
-        <section class="hero-wrap" aria-labelledby="hero-title">
-          <div class="data-grid layer-grid" aria-hidden="true"></div>
-          <div class="container-shell hero-grid">
-            <div class="hero-copy">
-              <div class="hero-label mono-label">
-                <span>GrapheneX // Lattice Active</span>
-                <span class="dot"></span>
-              </div>
-              <h1 id="hero-title" class="hero-h1">Your strongest <span class="text-gradient">perimeter</span> is your people.</h1>
-              <p class="hero-subcopy">Turn every employee into a living layer of defense � one that spots phishing, hardens passwords, and reads social engineering before it gets a chance to land.</p>
-
-              <div class="hero-actions">
-                <button class="secondary-btn" type="button" data-auth-mode="signup">Start Training</button>
-                <a class="outline-btn" href="#approach">View Modules</a>
-              </div>
-
-              <div class="hero-metrics">
-                <div class="metric-box">
-                  <strong>94%</strong>
-                  <span>Breaches start with a human click</span>
-                </div>
-                <div class="metric-box">
-                  <strong>4 min</strong>
-                  <span>Avg. time to spot a phish</span>
-                </div>
-                <div class="metric-box">
-                  <strong>0</strong>
-                  <span>Real clicks after training</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="hero-visual" aria-hidden="true">
-              <div class="crystal-scene" id="crystalScene">
-                <div class="lattice-figure">
-                  <div class="hex-frame">
-                    <div class="hex-core">
-                      <div class="lattice-node node-a"></div>
-                      <div class="lattice-node node-b"></div>
-                      <div class="lattice-node node-c"></div>
-                      <div class="lattice-node node-d"></div>
-                      <div class="lattice-node node-e"></div>
-                      <div class="lattice-node node-f"></div>
-                      <div class="lattice-node node-g"></div>
-                      <div class="lattice-node node-h"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="glass-chip chip-top-left">Phish Reported Live</div>
-              <div class="glass-chip chip-bottom-right">1,240 Lures Deployed</div>
-            </div>
-          </div>
-
-          <div class="scroll-cue mono-label">
-            <span>Scroll</span>
-            <div class="line"></div>
-          </div>
-        </section>
-
-        <section class="section-shell" id="approach">
-          <div class="container-shell approach-grid">
-            <div>
-              <div class="section-header">
-                <div class="mono-label">01 // Approach</div>
-                <h2>Train the layer hackers target most.</h2>
-              </div>
-            </div>
-
-            <div class="approach-copy">
-              <p class="lead">Breaches start with human decisions, not just infrastructure. GrapheneX turns awareness into instinct � building the reflexes that catch suspicious patterns before they become operational risk.</p>
-              <p>Every pulse of training, every live simulation, and every role-specific drill is designed to move behavior from passive compliance into active defense.</p>
-
-              <div class="feature-grid">
-                <div class="feature-cell">
-                  <h3>Experiential</h3>
-                  <p>Hands-on scenarios built from real attack paths and everyday triggers.</p>
-                </div>
-                <div class="feature-cell">
-                  <h3>Adaptive</h3>
-                  <p>Performance data sharpens each next lesson around weak signals and drift.</p>
-                </div>
-                <div class="feature-cell">
-                  <h3>Measurable</h3>
-                  <p>Clear proof of response quality, mastery maturity, and risk reduction.</p>
-                </div>
-                <div class="feature-cell">
-                  <h3>Continuous</h3>
-                  <p>Micro-learning loops keep instinct fresh without friction or fatigue.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section-shell" id="intelligence">
-          <div class="container-shell">
-            <div class="matrix-top">
-              <div>
-                <div class="mono-label">02 // Intelligence</div>
-                <h2>The Awareness Matrix</h2>
-              </div>
-              <div class="carousel-buttons">
-                <button class="icon-button" type="button" aria-label="Scroll left">?</button>
-                <button class="icon-button" type="button" aria-label="Scroll right">?</button>
-              </div>
-            </div>
-
-            <div class="no-scrollbar matrix-scroll">
-              <article class="matrix-card refraction-hover">
-                <div class="matrix-visual">
-                  <svg viewBox="0 0 72 72" aria-hidden="true">
-                    <path d="M16 48L36 18L56 48"/>
-                    <path d="M36 18V54"/>
-                    <path d="M21 40H51"/>
-                  </svg>
-                </div>
-                <div class="matrix-card-header">
-                  <h3>Phishing</h3>
-                  <span class="card-index">01</span>
-                </div>
-                <p>Realistic lures in inboxes turn reaction into recognition, reporting, and rapid recovery.</p>
-                <div class="matrix-card-footer"><span>Pane 01</span><span>04</span></div>
-              </article>
-
-              <article class="matrix-card refraction-hover">
-                <div class="matrix-visual">
-                  <svg viewBox="0 0 72 72" aria-hidden="true">
-                    <circle cx="24" cy="24" r="4"/>
-                    <circle cx="48" cy="24" r="4"/>
-                    <circle cx="24" cy="48" r="4"/>
-                    <circle cx="48" cy="48" r="4"/>
-                    <path d="M12 36H60"/>
-                    <path d="M36 12V60"/>
-                  </svg>
-                </div>
-                <div class="matrix-card-header">
-                  <h3>Password Safety</h3>
-                  <span class="card-index">02</span>
-                </div>
-                <p>Build the habit of entropy, MFA, and controlled credential hygiene before exposure.</p>
-                <div class="matrix-card-footer"><span>Pane 02</span><span>04</span></div>
-              </article>
-
-              <article class="matrix-card refraction-hover">
-                <div class="matrix-visual">
-                  <svg viewBox="0 0 72 72" aria-hidden="true">
-                    <circle cx="36" cy="36" r="12"/>
-                    <circle cx="36" cy="36" r="20"/>
-                    <circle cx="36" cy="36" r="28"/>
-                  </svg>
-                </div>
-                <div class="matrix-card-header">
-                  <h3>Public-Use Defense</h3>
-                  <span class="card-index">03</span>
-                </div>
-                <p>Model the quick checks that matter when people work in public, on mobile, and across shared surfaces.</p>
-                <div class="matrix-card-footer"><span>Pane 03</span><span>04</span></div>
-              </article>
-
-              <article class="matrix-card refraction-hover">
-                <div class="matrix-visual">
-                  <svg viewBox="0 0 72 72" aria-hidden="true">
-                    <path d="M18 18L54 54"/>
-                    <path d="M54 18L18 54"/>
-                    <path d="M36 10V62"/>
-                    <path d="M10 36H62"/>
-                  </svg>
-                </div>
-                <div class="matrix-card-header">
-                  <h3>Social Engineering</h3>
-                  <span class="card-index">04</span>
-                </div>
-                <p>Pretexting, impersonation, and baiting are trained as instinctive suspicion patterns.</p>
-                <div class="matrix-card-footer"><span>Pane 04</span><span>04</span></div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section class="section-shell" aria-labelledby="proof-title">
-          <div class="container-shell">
-            <div class="section-header">
-              <div class="mono-label">03 // Live Proof</div>
-              <h2 id="proof-title">Pulse of your workforce.</h2>
-            </div>
-
-            <div class="pulse-panel">
-              <div class="pulse-stage scan-line">
-                <img class="pulse-image" src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80" alt="Graphene dashboard proof" />
-                <div class="live-badge"><span class="live-dot"></span> Live</div>
-                <button class="hotspot h1" type="button" aria-label="Simulated phish hotspot"></button>
-                <button class="hotspot h2" type="button" aria-label="Learner mastery hotspot"></button>
-                <button class="hotspot h3" type="button" aria-label="Report don't click hotspot"></button>
-                <button class="hotspot h4" type="button" aria-label="Compliance pulse hotspot"></button>
-
-                <div class="ticker-wrap" aria-label="Live training metrics">
-                  <div class="ticker-track">
-                    <span>Phish Reported // Sales</span>
-                    <span>Click-Thru 2.1%</span>
-                    <span>MFA Adoption 98%</span>
-                    <span>Mastery Drift 0.002</span>
-                    <span>Module Complete // Legal</span>
-                    <span>Phish Reported // Sales</span>
-                    <span>Click-Thru 2.1%</span>
-                    <span>MFA Adoption 98%</span>
-                    <span>Mastery Drift 0.002</span>
-                    <span>Module Complete // Legal</span>
-                  </div>
-                </div>
-              </div>
-
-              <aside class="detail-panel">
-                <div class="mono-label">Hotspot Detail</div>
-                <div class="detail-display">
-                  <div class="icon-wrap">
-                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L18 5v6.3c0 4.2-2.9 8.5-6 9.7-3.1-1.2-6-5.5-6-9.7V5l6-1.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                  </div>
-                  <h4>Simulated Phish</h4>
-                  <p>Human-first defense improves when the risky path is clearly surfaced and coached in the moment.</p>
-                </div>
-
-                <div class="hotspot-list">
-                  <button class="hotspot-item active" type="button">
-                    <span class="hotspot-meta"><span class="hotspot-dot"></span><span class="hotspot-name">Simulated Phish</span></span>
-                    <span>92%</span>
-                  </button>
-                  <button class="hotspot-item" type="button">
-                    <span class="hotspot-meta"><span class="hotspot-dot"></span><span class="hotspot-name">Learner Mastery</span></span>
-                    <span>87%</span>
-                  </button>
-                  <button class="hotspot-item" type="button">
-                    <span class="hotspot-meta"><span class="hotspot-dot"></span><span class="hotspot-name">Report Don't Click</span></span>
-                    <span>98%</span>
-                  </button>
-                  <button class="hotspot-item" type="button">
-                    <span class="hotspot-meta"><span class="hotspot-dot"></span><span class="hotspot-name">Compliance Pulse</span></span>
-                    <span>100%</span>
-                  </button>
-                </div>
-              </aside>
-            </div>
-          </div>
-        </section>
-
-        <section class="section-shell" id="protocol">
-          <div class="container-shell">
-            <div class="protocol-card glass-panel">
-              <div class="data-grid protocol-grid" aria-hidden="true"></div>
-              <div class="protocol-inner">
-                <div class="mono-label">Initiate Protocol</div>
-                <h2>Describe your team's <span class="text-gradient">training goals.</span></h2>
-
-                <form class="protocol-form" id="landingSignupForm">
-                  <div class="protocol-input-row">
-                    <input type="text" placeholder="Describe your team's training goals" aria-label="Describe your team's training goals" />
-                    <button class="submit-circle" type="submit" aria-label="Submit training goal">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </button>
-                  </div>
-                </form>
-
-                <div class="protocol-footer mono-label">End-to-End Encrypted // Zero Retention</div>
-                <div class="transmission-success" id="transmissionSuccess">Transmission received Your goals have entered the program�</div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <div class="container-shell">
-          <div class="footer-grid">
-            <div>
-              <div class="footer-brand">
-                <div class="brandmark-shell" aria-label="GrapheneX footer mark">
-                  <img src="/assets/images/graphene-logo.png" alt="GrapheneX footer mark" />
-                </div>
-                <div class="brand-word" aria-label="GrapheneX brand">
-                  <span>Graphene</span><span class="accent-x">X</span>
-                </div>
-              </div>
-              <div class="footer-copy">GrapheneX cybersecurity awareness training. A hex lattice of human defense: phishing, passwords, public use, and the social-engineering layer.</div>
-            </div>
-
-            <div>
-              <div class="mono-label footer-title">Navigate</div>
-              <div class="footer-links">
-                <a href="#approach">Approach</a>
-                <a href="#intelligence">Intelligence</a>
-                <a href="#protocol">Protocol</a>
-              </div>
-            </div>
-
-            <div>
-              <div class="mono-label footer-title">Contact</div>
-              <div class="footer-links">
-                <a href="mailto:software@bioglytchstudios.tech">GrapheneX Email Support</a>
-                <div class="footer-meta mono-label">Operational // UTC <span id="year"></span> // SOC-2 / ISO 27001</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="footer-bottom">
-            <div> <span id="footerYear"></span> GrapheneX. A <a href="https://bioglytchstudios.tech">BioGlytch Studios LLC</a> Software</div>
-            <div class="footer-pages">
-              <span>Privacy</span>
-              <span>Terms</span>
-              <span>Security</span>
+    <main id="main">
+      <!-- Hero: featured lesson -->
+      <section class="lp-hero" aria-labelledby="hero-title">
+        <div class="lp-hero-media" aria-hidden="true">
+          <img id="heroPoster" src="/assets/videos/posters/01.jpg" alt="" />
+        </div>
+        <div class="lp-wrap lp-hero-inner">
+          <div class="lp-hero-copy">
+            <p class="lp-eyebrow hero-label"><span id="heroEyebrow">Featured lesson · 01</span></p>
+            <h1 id="hero-title">AI Exploits &amp; Deepfakes</h1>
+            <p class="hero-subcopy" id="heroCopy">Your boss calls. Same voice, same laugh. Learn how to spot a deepfake and verify out-of-band.</p>
+            <ul class="lp-chips" aria-label="Lesson details">
+              <li id="heroLength">1 min 28 s</li>
+              <li>Quiz + certificate</li>
+              <li>Hosted by Glytchie</li>
+            </ul>
+            <div class="lp-hero-actions">
+              <button class="primary-btn" type="button" id="heroWatch">Watch the free lesson</button>
+              <a class="outline-btn" href="#plans">Train my team</a>
             </div>
           </div>
         </div>
-      </footer>
-    </div>
+        <div class="lp-wrap">
+          <div class="lp-rail" role="tablist" aria-label="Featured lessons" id="heroRail"></div>
+        </div>
+      </section>
 
+      <!-- All lessons -->
+      <section class="lp-section" id="lessons" aria-labelledby="lessons-title">
+        <div class="lp-wrap">
+          <div class="lp-section-head">
+            <h2 id="lessons-title">All 14 lessons</h2>
+            <button class="lp-text-link" type="button" data-auth-mode="login">Open the library →</button>
+          </div>
+          <div class="lp-lesson-grid" id="lessonGrid"></div>
+        </div>
+      </section>
+
+      <!-- Why it works -->
+      <section class="lp-section" id="how" aria-labelledby="how-title">
+        <div class="lp-wrap">
+          <div class="lp-band">
+            <img class="lp-band-mascot" src="/assets/images/glytchie.png" alt="Glytchie, the GrapheneX Academy host robot" width="445" height="540" loading="lazy" />
+            <div>
+              <h2 id="how-title">Training your team will actually finish.</h2>
+              <div class="lp-band-grid">
+                <div>
+                  <h3>1–2 minute lessons</h3>
+                  <p>Short, story-driven videos built around real attacks.</p>
+                </div>
+                <div>
+                  <h3>Quiz at 90% watched</h3>
+                  <p>No skipping ahead. Pass the quiz to earn the record.</p>
+                </div>
+                <div>
+                  <h3>Drills that feel like games</h3>
+                  <p>Spot-the-phish, password lab, story missions and reflex drills.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live threat map -->
+      <section class="lp-section" id="threats" aria-labelledby="threats-title">
+        <div class="lp-wrap lp-threats">
+          <div class="lp-threats-copy">
+            <p class="lp-eyebrow">Live threat map</p>
+            <h2 id="threats-title">Attacks are happening right now.</h2>
+            <p>This map shows malware, phishing and network attacks being detected around the world as they happen. Most of them start the same way: one person, one click.</p>
+            <ul class="lp-threat-list">
+              <li><strong>Phishing &amp; smishing</strong><span>Lessons 08 and 10</span></li>
+              <li><strong>Malware &amp; ransomware</strong><span>Lesson 05</span></li>
+              <li><strong>Network attacks</strong><span>Lessons 07 and 11</span></li>
+            </ul>
+            <button class="primary-btn" type="button" data-auth-mode="signup">Start free 7-day demo</button>
+            <p class="lp-source">Live data from the <a href="https://cybermap.kaspersky.com/" target="_blank" rel="noopener noreferrer">Kaspersky Cyberthreat Live Map</a>.</p>
+          </div>
+          <div class="lp-threat-frame" id="threatFrame">
+            <button class="lp-threat-load" type="button" id="threatLoad">
+              <span class="lp-threat-dot" aria-hidden="true"></span>
+              Load the live map
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Plans -->
+      <section class="lp-section" id="plans" aria-labelledby="plans-title">
+        <div class="lp-wrap">
+          <div class="lp-plans-head">
+            <h2 id="plans-title">Start with a free 7-day demo</h2>
+            <p>Every plan includes cybersecurity support from BioGlytch Studios.</p>
+          </div>
+          <div class="lp-plans">
+            <article class="lp-plan">
+              <p class="lp-eyebrow">Individual</p>
+              <p class="lp-price"><span data-plan-price="individual-monthly">$9.99</span><small>/month</small></p>
+              <p class="lp-price-alt">or <span data-plan-price="individual-annual">$98.99</span> a year</p>
+              <ul>
+                <li>All 14 lessons, quizzes and drills</li>
+                <li>Quarterly live virtual session</li>
+                <li>Downloadable completion records</li>
+              </ul>
+              <button class="outline-btn" type="button" data-auth-mode="signup">Start free demo</button>
+            </article>
+            <article class="lp-plan lp-plan-featured">
+              <p class="lp-eyebrow">Organization</p>
+              <p class="lp-price"><span data-plan-price="org-monthly">$415.99</span><small>/month</small></p>
+              <p class="lp-price-alt">or <span data-plan-price="org-annual">$4,500</span> a year</p>
+              <ul>
+                <li>Your whole team, with a learner dashboard</li>
+                <li>Quarterly in-person training in Michigan</li>
+                <li>Live virtual training anywhere in the US</li>
+              </ul>
+              <button class="primary-btn" type="button" data-auth-mode="signup">Start team demo</button>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lp-footer">
+      <div class="lp-wrap lp-footer-inner">
+        <p class="footer-copy">
+          <img src="/assets/images/bioglytch-logo.png" alt="" width="28" height="28" />
+          GrapheneX Academy is a <a href="https://bioglytchstudios.tech">BioGlytch Studios</a> program · © <span id="footerYear"></span>
+        </p>
+        <nav aria-label="Footer">
+          <a href="https://graphenexacademy.com">graphenexacademy.com</a>
+          <a href="tel:+19899006747">989-900-6747</a>
+          <a href="mailto:software@bioglytchstudios.tech">software@bioglytchstudios.tech</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Free lesson player (lesson 01 only; the full library needs an account) -->
+    <dialog id="freeLessonDialog" class="course-video-dialog" aria-labelledby="freeLessonTitle">
+      <div class="course-video-dialog-header">
+        <h2 id="freeLessonTitle">AI Exploits &amp; Deepfakes</h2>
+        <button type="button" class="course-video-close" aria-label="Close video" data-close-free>×</button>
+      </div>
+      <div class="course-video-frame"><video id="freeLessonVideo" class="course-video-native" controls playsinline preload="none" poster="/assets/videos/posters/01.jpg"></video></div>
+      <div class="lp-free-cta">
+        <p>Want the quiz, the certificate and the other 13 lessons?</p>
+        <button class="primary-btn" type="button" data-auth-mode="signup" data-close-free>Start free 7-day demo</button>
+      </div>
+    </dialog>
+
+    <!-- Sign in / sign up -->
     <div id="authModal" class="auth-modal hidden-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="authTitle">
       <div class="modal-backdrop" data-close-modal></div>
       <section class="modal-panel auth-panel">
-        <button class="modal-close" type="button" aria-label="Close authentication modal" data-close-modal>&times;</button>
+        <aside class="auth-side" aria-hidden="true">
+          <div class="auth-side-grid"></div>
+          <svg class="auth-shield" viewBox="0 0 120 140">
+            <path d="M60 6 110 24v40c0 34-21 60-50 70C31 124 10 98 10 64V24z" fill="#ffffff" stroke="#018ac7" stroke-width="3"/>
+            <path d="M60 20 96 33v31c0 26-15 46-36 54-21-8-36-28-36-54V33z" fill="#eaf6fb" stroke="#0174a8" stroke-width="1.5"/>
+            <rect x="46" y="62" width="28" height="22" fill="#0174a8"/>
+            <path d="M51 62v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#0174a8" stroke-width="4"/>
+            <rect x="58" y="68" width="4" height="9" fill="#ffffff"/>
+          </svg>
+          <img class="auth-side-logo" src="/assets/images/graphene-logo.png" alt="" />
+          <p class="auth-side-title">Your team is the strongest layer of defense.</p>
+          <ul class="auth-side-list">
+            <li>Lessons, quizzes and drills in one place</li>
+            <li>Progress saves to your training record</li>
+            <li>Built and supported by BioGlytch Studios</li>
+          </ul>
+        </aside>
 
-        <p class="mono-label">Secure Staff Access</p>
-        <h2 id="authTitle">Welcome to GrapheneX Academy</h2>
-        <p class="auth-subcopy">Sign in to continue your learning path, track completion, and access personalized recommendations.</p>
+        <div class="auth-main">
+          <button class="modal-close" type="button" aria-label="Close sign in" data-close-modal>&times;</button>
 
-        <div class="auth-tabs" role="tablist" aria-label="Authentication options">
-          <button id="loginTabBtn" class="auth-tab active" role="tab" aria-selected="true" aria-controls="loginPanel" type="button">Login</button>
-          <button id="signupTabBtn" class="auth-tab" role="tab" aria-selected="false" aria-controls="signupPanel" type="button">Sign Up</button>
+          <p class="auth-eyebrow">Secure staff access</p>
+          <h2 id="authTitle">Welcome to GrapheneX Academy</h2>
+          <p class="auth-subcopy">Sign in to continue your lessons, take quizzes and download your training record.</p>
+
+          <div class="auth-tabs" role="tablist" aria-label="Sign in or create an account">
+            <button id="loginTabBtn" class="auth-tab active" role="tab" aria-selected="true" aria-controls="loginPanel" type="button">Sign in</button>
+            <button id="signupTabBtn" class="auth-tab" role="tab" aria-selected="false" aria-controls="signupPanel" type="button">Create account</button>
+          </div>
+
+          <section id="loginPanel" class="auth-panel-section" role="tabpanel" aria-labelledby="loginTabBtn">
+            <form id="accessForm" class="auth-form" novalidate>
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required />
+
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" required />
+
+              <div class="auth-options">
+                <label class="remember-option">
+                  <input id="rememberMe" type="checkbox" />
+                  Remember me on this device
+                </label>
+                <a href="#" aria-disabled="true">Forgot password?</a>
+              </div>
+
+              <button type="submit" class="auth-submit auth-submit-primary">Sign in</button>
+            </form>
+            <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+          </section>
+
+          <section id="signupPanel" class="auth-panel-section hidden-panel" role="tabpanel" aria-hidden="true" aria-labelledby="signupTabBtn">
+            <p class="auth-demo-note">Your free 7-day demo starts when you create your account.</p>
+            <form id="signupForm" class="auth-form" novalidate>
+              <label for="signupName">Full name</label>
+              <input id="signupName" name="signupName" type="text" autocomplete="name" placeholder="Jane Doe" required />
+
+              <label for="signupEmail">Work email</label>
+              <input id="signupEmail" name="signupEmail" type="email" autocomplete="email" placeholder="name@company.com" required />
+
+              <label for="signupPassword">Create password</label>
+              <input id="signupPassword" name="signupPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required />
+
+              <label for="signupConfirmPassword">Confirm password</label>
+              <input id="signupConfirmPassword" name="signupConfirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter your password" required />
+
+              <button type="submit" class="auth-submit auth-submit-primary">Create account and start demo</button>
+            </form>
+            <p id="signupMessage" class="auth-message" role="status" aria-live="polite"></p>
+          </section>
+
+          <p class="auth-foot">Protected sign-in. Need help? <a href="mailto:software@bioglytchstudios.tech">software@bioglytchstudios.tech</a></p>
         </div>
-
-        <section id="loginPanel" class="auth-panel-section" role="tabpanel" aria-labelledby="loginTabBtn">
-          <form id="accessForm" class="auth-form" novalidate>
-            <label for="email">Work Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="name@graphenex.com" required />
-
-            <label for="password">Password</label>
-            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" required />
-
-            <div class="auth-options">
-              <label class="remember-option">
-                <input id="rememberMe" type="checkbox" />
-                Remember me on this device
-              </label>
-              <a href="#" aria-disabled="true">Forgot password?</a>
-            </div>
-
-            <button type="submit" class="auth-submit auth-submit-primary">Sign In</button>
-          </form>
-          <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
-        </section>
-
-        <section id="signupPanel" class="auth-panel-section hidden-panel" role="tabpanel" aria-hidden="true" aria-labelledby="signupTabBtn">
-          <h3>Create your account</h3>
-          <form id="signupForm" class="auth-form" novalidate>
-            <label for="signupName">Full Name</label>
-            <input id="signupName" name="signupName" type="text" autocomplete="name" placeholder="Jane Doe" required />
-
-            <label for="signupEmail">Work Email</label>
-            <input id="signupEmail" name="signupEmail" type="email" autocomplete="email" placeholder="name@graphenex.com" required />
-
-            <label for="signupPassword">Create Password</label>
-            <input id="signupPassword" name="signupPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required />
-
-            <label for="signupConfirmPassword">Confirm Password</label>
-            <input id="signupConfirmPassword" name="signupConfirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter your password" required />
-
-            <button type="submit" class="auth-submit auth-submit-secondary">Register / Sign Up</button>
-          </form>
-          <p id="signupMessage" class="auth-message" role="status" aria-live="polite"></p>
-        </section>
       </section>
     </div>
 
     <script type="module" src="/js/firebase.js"></script>
-    <script>
-      const scene = document.getElementById('crystalScene');
-      if (scene) {
-        const applyTilt = (event) => {
-          const rect = scene.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width;
-          const y = (event.clientY - rect.top) / rect.height;
-          const rotateY = (x - 0.5) * 18;
-          const rotateX = (0.5 - y) * 18;
-          scene.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        };
-
-        scene.addEventListener('pointermove', applyTilt);
-        scene.addEventListener('pointerleave', () => {
-          scene.style.transform = 'rotateX(0deg) rotateY(0deg)';
-        });
-      }
-
-      const currentYear = new Date().getFullYear();
-      const yearNode = document.getElementById('year');
-      const footerYearNode = document.getElementById('footerYear');
-      if (yearNode) yearNode.textContent = currentYear;
-      if (footerYearNode) footerYearNode.textContent = currentYear;
-
-      const landingForm = document.getElementById('landingSignupForm');
-      const transmissionCard = document.getElementById('transmissionSuccess');
-      if (landingForm) {
-        landingForm.addEventListener('submit', (event) => {
-          event.preventDefault();
-          if (transmissionCard) {
-            transmissionCard.classList.add('show');
-          }
-        });
-      }
-    </script>
+    <script type="module" src="/js/landing.js"></script>
     <script src="/js/auth.js"></script>
   </body>
 </html>

@@ -3,6 +3,7 @@ import { collection, getDocs } from "https://www.gstatic.com/firebasejs/12.15.0/
 import { db } from "./firebase.js";
 import { ensureAccess, showAdminOrganization, showUpgradeDialog } from "./access.js";
 import { UNLOCK_PERCENT, getVideoPercent, loadVideoProgress, openCourseVideo } from "./video.js";
+import { LIBRARY_ROWS, getHostedVideo } from "./video-library.js";
 
 const container = document.getElementById("coursesContainer");
 const quizModal = document.getElementById("courseQuizModal");
@@ -180,8 +181,9 @@ function renderQuiz(panel, course) {
 
 function renderCourse(course) {
   const rawVideo = String(course.videoID ?? "").trim();
-  const videoId = getYouTubeVideoId(rawVideo);
-  const videoPreview = videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : "";
+  const hosted = getHostedVideo(course);
+  const videoId = hosted ? "hosted" : getYouTubeVideoId(rawVideo);
+  const videoPreview = hosted?.poster || (videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : "");
   const videoPreviewHtml = videoPreview
     ? `<button class="course-video-link" type="button" data-watch aria-label="Watch ${escapeHtml(course.title ?? "course video")}">
         <div class="course-video-preview">
@@ -198,7 +200,9 @@ function renderCourse(course) {
 
   const card = document.createElement("article");
   card.className = "card firebase-course-card";
+  card.dataset.row = hosted?.row || "";
   card.innerHTML = `
+    ${hosted?.lesson ? `<p class="course-lesson-label">Lesson ${escapeHtml(hosted.lesson)}</p>` : ""}
     <h4>${escapeHtml(course.title ?? "Untitled Course")}</h4>
     ${videoPreviewHtml}
     <div class="course-card-actions">
@@ -207,7 +211,7 @@ function renderCourse(course) {
       <span class="course-completed-badge" hidden>Completed</span>
     </div>
     <p>${escapeHtml(course.description ?? "No description provided.")}</p>
-    <span class="course-duration">Duration: ${escapeHtml(course.duration ?? "N/A")}</span>
+    <span class="course-duration">Duration: ${escapeHtml(hosted?.length || course.duration || "N/A")}</span>
   `;
 
   if (window.courseCompletionIds.includes(course.id)) {
@@ -236,7 +240,7 @@ function renderCourse(course) {
 // Courses whose video can't be tracked (no YouTube video) are not gated.
 function isQuizUnlocked(course) {
   if (window.courseCompletionIds.includes(course.id)) return true;
-  if (!getYouTubeVideoId(course.videoID)) return true;
+  if (!getHostedVideo(course) && !getYouTubeVideoId(course.videoID)) return true;
   return getVideoPercent(course.id) >= UNLOCK_PERCENT;
 }
 
@@ -355,6 +359,27 @@ function demoNotice(shown, total) {
   return notice;
 }
 
+/* Shows the lessons in themed rows. The cards keep the same order as window.firebaseCourses,
+   which updateCourseCompletionBadges relies on, so rows are built with CSS grid order only. */
+function groupIntoRows(grid) {
+  const cards = [...grid.querySelectorAll(".firebase-course-card")];
+  if (!cards.some((card) => card.dataset.row)) return;
+  grid.classList.add("course-rows");
+  let order = 0;
+  const rows = [...LIBRARY_ROWS, { id: "", title: "More lessons" }];
+  rows.forEach((row) => {
+    const members = cards.filter((card) => card.dataset.row === row.id);
+    if (!members.length) return;
+    const heading = document.createElement("h3");
+    heading.className = "course-row-title";
+    heading.textContent = row.title;
+    heading.style.order = String(order++);
+    grid.append(heading);
+    members.forEach((card) => { card.style.order = String(order++); });
+  });
+  grid.querySelectorAll(".demo-courses-note").forEach((note) => { note.style.order = String(order++); });
+}
+
 async function loadCourses(access) {
   if (!container) {
     return;
@@ -383,8 +408,16 @@ async function loadCourses(access) {
         return [];
       }
 
+      loadedCourses.sort((left, right) =>
+        String(getHostedVideo(left)?.lesson || "99").localeCompare(String(getHostedVideo(right)?.lesson || "99"))
+        || String(left.title || "").localeCompare(String(right.title || "")));
       container.replaceChildren(...loadedCourses.map(renderCourse));
-      if (demoTotal) container.append(demoNotice(loadedCourses.length, demoTotal));
+      groupIntoRows(container);
+      if (demoTotal) {
+        const note = demoNotice(loadedCourses.length, demoTotal);
+        note.style.order = "999";
+        container.append(note);
+      }
       return loadedCourses;
     } catch (error) {
       console.error("Error loading courses:", error);

@@ -1,0 +1,205 @@
+/* GrapheneX light theme (2027 redesign).
+   White pages, GrapheneX blue, square corners everywhere.
+   Loaded last on every page, so it overrides the older styles without changing them.
+   Blues: #0174a8 for buttons, links and text (readable on white), #018ac7 (logo blue) for bars and borders. */
+
+:root,
+.theme-graphene,
+.theme-graphene-light {
+  --background: 210 40% 98%;          /* #f8fafc */
+  --foreground: 222 47% 11%;          /* #0f172a */
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --primary: 199 99% 33%;             /* #0174a8 */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 199 64% 95%;           /* #eaf6fb */
+  --secondary-foreground: 222 47% 11%;
+  --muted: 215 19% 35%;               /* #475569 */
+  --accent: 199 99% 39%;              /* #018ac7 */
+  --border: 214 32% 91%;              /* #e2e8f0 */
+  --ring: 199 99% 39%;
+  --surface: 210 40% 98%;
+  --success: 160 84% 26%;             /* #047857 */
+  --shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.25);
+  --radius: 0px;
+  --gx-blue: #0174a8;
+  --gx-blue-dark: #014f73;
+  --gx-logo-blue: #018ac7;
+  --gx-tint: #eaf6fb;
+  --gx-ink: #0f172a;
+  --gx-slate: #475569;
+  --gx-line: #e2e8f0;
+  --gx-line-strong: #cbd5e1;
+}
+
+/* Square corners on every button, card, field and panel. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+body,
+.theme-graphene,
+.theme-graphene-light {
+  background: #f8fafc !important;
+  color: var(--gx-ink);
+}
+body::before { opacity: 0; }
+
+a { color: var(--gx-blue); }
+a:hover,
+a:focus-visible { color: var(--gx-blue-dark); text-shadow: none; }
+
+:focus-visible { outline: 2px solid var(--gx-logo-blue); outline-offset: 2px; }
+
+/* Header */
+.glass-bar,
+.glass-panel {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: var(--gx-line) !important;
+  box-shadow: 0 1px 0 var(--gx-line) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Labels read as small blue eyebrows instead of grey monospace. */
+.mono-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--gx-blue);
+}
+
+.text-gradient {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--gx-blue);
+}
+
+/* Buttons: sentence case, solid blue or blue outline. */
+.primary-btn,
+.secondary-btn,
+.outline-btn,
+.ghost-btn {
+  font-family: var(--font-sans) !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  padding: 0.7rem 1.2rem !important;
+  min-height: 2.75rem;
+}
+.primary-btn,
+.secondary-btn,
+.course-start-button,
+.course-quiz-submit,
+.auth-submit-primary {
+  background: var(--gx-blue) !important;
+  border: 1px solid var(--gx-blue) !important;
+  color: #fff !important;
+  filter: none !important;
+}
+.primary-btn:hover,
+.secondary-btn:hover,
+.course-start-button:hover,
+.course-quiz-submit:hover,
+.auth-submit-primary:hover {
+  background: var(--gx-blue-dark) !important;
+  border-color: var(--gx-blue-dark) !important;
+}
+.outline-btn,
+.course-quiz-toggle {
+  background: #fff !important;
+  border: 1px solid var(--gx-blue) !important;
+  color: var(--gx-blue) !important;
+}
+.outline-btn:hover,
+.course-quiz-toggle:not(:disabled):hover { background: var(--gx-tint) !important; }
+.ghost-btn {
+  background: #fff !important;
+  border: 1px solid var(--gx-line-strong) !important;
+  color: var(--gx-ink) !important;
+}
+.ghost-btn:hover { border-color: var(--gx-blue) !important; color: var(--gx-blue) !important; }
+
+/* Cards and panels */
+.card,
+.progress-card,
+.matrix-card,
+.feature-cell,
+.metric-box,
+.game-card,
+.detail-panel {
+  background: #fff !important;
+  border: 1px solid var(--gx-line) !important;
+  box-shadow: none;
+}
+.refraction-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--gx-logo-blue) !important;
+  box-shadow: 0 14px 30px -22px rgba(1, 116, 168, 0.55);
+}
+
+.progress-track,
+.course-video-bar { background: var(--gx-line) !important; }
+.progress-fill { background: var(--gx-logo-blue) !important; }
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+select,
+textarea {
+  border-color: var(--gx-line-strong);
+}
+
+/* ---------- Course library rows ---------- */
+.firebase-course-grid.course-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+.course-row-title {
+  grid-column: 1 / -1;
+  margin: 1.5rem 0 0;
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--gx-ink);
+}
+.course-row-title:first-child { margin-top: 0; }
+.firebase-course-card { padding: 0 !important; overflow: hidden; display: flex; flex-direction: column; }
+.firebase-course-card > :not(.course-video-link):not(.course-video-placeholder) { margin-left: 1rem; margin-right: 1rem; }
+.firebase-course-card .course-video-link { order: -2; }
+.firebase-course-card .course-lesson-label {
+  order: -1;
+  margin-top: 0.85rem !important;
+  margin-bottom: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gx-blue);
+}
+.firebase-course-card h4 { margin-top: 0.25rem; margin-bottom: 0.4rem; color: var(--gx-ink); }
+.firebase-course-card p { color: var(--gx-slate); font-size: 0.875rem; }
+.firebase-course-card .course-duration { margin-bottom: 1rem; color: #64748b; font-size: 0.8rem; }
+.course-video-preview { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0b1220; }
+.course-video-preview img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+.course-video-link:hover .course-video-preview img { transform: scale(1.04); }
+.course-video-preview .video-overlay span {
+  background: var(--gx-blue);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+}
+.course-completed-badge { background: #ecfdf5 !important; color: #047857 !important; border: 1px solid #a7f3d0; }
+
+/* ---------- Video player (stays dark, as in the storyboard) ---------- */
+.course-video-dialog { border: 0 !important; background: #0b1220; }
+.course-video-native { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; object-fit: contain; }
+.course-video-bar span { background: var(--gx-logo-blue) !important; }
+
+/* ---------- Quiz dialog ---------- */
+.course-quiz-modal { border: 1px solid var(--gx-line) !important; background: #fff; color: var(--gx-ink); }
